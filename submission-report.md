@@ -1,6 +1,6 @@
 # Submission Report
 
-- Submission generated at 12/12/2026 at 06:56:20
+- Submission generated at 12/12/2026 at 07:00:18
 
 - Machine info: Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
 
@@ -46,7 +46,7 @@ The reporting layer (`decode_frame`, `capture_report`) dispatches Ethernet, ARP,
 
 ## Testing
 
-The Unity suite exercises both byte orders, truncated file and record headers/data, invalid pcap metadata, malformed protocol headers, IPv4 options, padded and clipped frames, checksum arithmetic, flag/address formatting, bidirectional flows, and report modes. In Codespaces, all nine Unity test groups passed. GCOVR measured 100% line coverage (121/121 included lines), 100% function coverage (23/23 in the initial report), and 98.89% branch coverage (178/180 included outcomes). Two included branch outcomes remain uncovered, at lines 89 and 143. The Alpine GCC AddressSanitizer runtime failed to link, so the debug and debug-test targets were built with Clang (`CC=clang`). Both leak targets completed, and all nine sanitized tests plus the main, malformed and snaplen captures ran without reported sanitizer errors with `ASAN_OPTIONS=detect_leaks=1`. Onyx and CI verification remain pending.
+The Unity suite exercises both byte orders, truncated file and record headers/data, invalid pcap metadata, malformed protocol headers, IPv4 options, padded and clipped frames, checksum arithmetic, flag/address formatting, bidirectional flows, and report modes. In Codespaces, all nine Unity test groups passed. GCOVR measured 100% line coverage (121/121 included lines), 100% function coverage (23/23 in the initial report), and 98.89% branch coverage (178/180 included outcomes). Two included branch outcomes remain uncovered, at lines 89 and 143. The Alpine GCC AddressSanitizer runtime failed to link, so the debug and debug-test targets were built with Clang (`CC=clang`). Both leak targets completed, and all nine sanitized tests plus the main, malformed and snaplen captures ran without reported sanitizer errors with `ASAN_OPTIONS=detect_leaks=1`. Onyx verification completed successfully using the default compiler. All four build targets compiled, all nine Unity tests passed, line coverage was 100%, and no sanitizer errors were reported. GitHub Actions continuous integration also passed successfully.
 
 ## Official capture verification and Wireshark cross-check
 
@@ -515,14 +515,14 @@ int main(void) { UNITY_BEGIN(); RUN_TEST(test_pcap); RUN_TEST(test_parsers); RUN
 ```
 
 ## Scripts Files
-Report generated on 12/12/2026 at 06:56:22
+Report generated on 12/12/2026 at 07:00:20
 
 
 ---
 
 ## End of Report
 
-SHA-256 Hash of the report: aa8328152eecfa0c123a582c1f122018f8d8f0cfd7d25ab418b6345151637a91
+SHA-256 Hash of the report: 6fef607073a65d21ae9254779f543b04e83c1e13866c31b493cc68d2dada642b
 
 Do not edit the generated report. Any changes will be reported as academic dishonesty
 
