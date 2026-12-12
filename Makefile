@@ -21,32 +21,34 @@ CFLAGS += -Werror=format-security -Werror=implicit -Werror=incompatible-pointer-
 # Build configurations
 ifeq ($(BUILD),release)
   BUILD_DIR := $(BUILD_BASE_DIR)/release
-  TARGET ?= $(BUILD_DIR)/$(APP_NAME)
+  TARGET = $(BUILD_DIR)/$(APP_NAME)
 else ifeq ($(BUILD),debug)
   CFLAGS := -g -O0 -DDEBUG -fno-omit-frame-pointer -fsanitize=address
   LDFLAGS += -fsanitize=address
   BUILD_DIR := $(BUILD_BASE_DIR)/debug
-  TARGET ?= $(BUILD_DIR)/$(APP_NAME)_d
+  TARGET = $(BUILD_DIR)/$(APP_NAME)_d
 else ifeq ($(BUILD),test)
+  TARGET :=
   CFLAGS := -g -O0 -DTEST -fprofile-arcs -ftest-coverage
   LDFLAGS += -fprofile-arcs -ftest-coverage
   BUILD_DIR := $(BUILD_BASE_DIR)/tests
-  TEST_TARGET ?= $(BUILD_DIR)/$(APP_NAME)_t
+  TEST_TARGET = $(BUILD_DIR)/$(APP_NAME)_t
 else ifeq ($(BUILD),debug-test)
+  TARGET :=
   CFLAGS := -g -O0 -DDEBUG -DTEST -fno-omit-frame-pointer -fsanitize=address
   LDFLAGS += -fsanitize=address
   BUILD_DIR := $(BUILD_BASE_DIR)/debug-test
-  TEST_TARGET ?= $(BUILD_DIR)/$(APP_NAME)_td
+  TEST_TARGET = $(BUILD_DIR)/$(APP_NAME)_td
 else
   $(error Invalid build type: $(BUILD))
 endif
 
 # Collect all source files and their object files
-SRCS := $(shell find $(SRC_DIR) -name *.c)
+SRCS := $(shell find $(SRC_DIR) -name '*.c')
 OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.c.o,$(SRCS))
 DEPS := $(OBJS:.o=.d)
 # Collect all the test source files and their object files
-TEST_SRCS := $(shell find $(TEST_DIR) -name *.c)
+TEST_SRCS := $(shell find $(TEST_DIR) -name '*.c')
 TEST_OBJS := $(patsubst $(TEST_DIR)/%.c,$(BUILD_DIR)/%.c.o,$(TEST_SRCS))
 TEST_DEPS := $(TEST_OBJS:.o=.d)
 
